@@ -1,0 +1,452 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  player{
+    army:i=1
+    wing:t="t1_player01"
+    wing:t="t1_player02"
+    wing:t="t1_player03"
+    wing:t="t1_player04"
+    wing:t="t1_player05"
+    wing:t="t1_player06"
+    wing:t="t1_player07"
+    wing:t="t1_player08"
+    wing:t="t1_player09"
+    wing:t="t1_player10"
+    wing:t="t1_player11"
+    wing:t="t1_player12"
+    wing:t="t1_player13"
+    wing:t="t1_player14"
+    wing:t="t1_player15"
+    wing:t="t1_player16"
+    wing:t="t1_player17"
+    wing:t="t1_player18"
+    wing:t="t1_player19"
+    wing:t="t1_player20"
+    wing:t="t1_player21"
+    wing:t="t1_player22"
+    wing:t="t1_player23"
+    wing:t="t1_player24"
+    wing:t="t1_player25"
+    wing:t="t1_player26"
+    wing:t="t1_player27"
+    wing:t="t1_player28"
+    wing:t="t1_player29"
+    wing:t="t1_player30"
+    wing:t="t1_player31"
+    wing:t="t1_player32"
+  }
+  player_teamB{
+    army:i=2
+    wing:t="t2_player01"
+    wing:t="t2_player02"
+    wing:t="t2_player03"
+    wing:t="t2_player04"
+    wing:t="t2_player05"
+    wing:t="t2_player06"
+    wing:t="t2_player07"
+    wing:t="t2_player08"
+    wing:t="t2_player09"
+    wing:t="t2_player10"
+    wing:t="t2_player11"
+    wing:t="t2_player12"
+    wing:t="t2_player13"
+    wing:t="t2_player14"
+    wing:t="t2_player15"
+    wing:t="t2_player16"
+    wing:t="t2_player17"
+    wing:t="t2_player18"
+    wing:t="t2_player19"
+    wing:t="t2_player20"
+    wing:t="t2_player21"
+    wing:t="t2_player22"
+    wing:t="t2_player23"
+    wing:t="t2_player24"
+    wing:t="t2_player25"
+    wing:t="t2_player26"
+    wing:t="t2_player27"
+    wing:t="t2_player28"
+    wing:t="t2_player29"
+    wing:t="t2_player30"
+    wing:t="t2_player31"
+    wing:t="t2_player32"
+  }
+  mission{
+    type:t="domination"
+    level:t="levels/avg_abandoned_town.bin"
+    environment:t="Day"
+    weather:t="hazy"
+    locName:t="Abandoned Town | MANPAD Infantry"
+    locDesc:t="Custom: player-controlled hvg infantry (Stinger / Igla) + tanks. One tank spawn node per team replaced with an infantry spawn."
+    scoreLimit:i=14000
+    timeLimit:i=25
+    deathPenaltyMul:r=1
+    country_axis:t="usa"
+    country_allies:t="ussr"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+    customHUD:t="infantryMission"
+    useHumanBots:b=yes
+    infantryMapFollowHero:b=yes
+    allowedKillStreaks:b=no
+    allowedUnitTypes{
+      isAirplanesAllowed:b=no
+      isTanksAllowed:b=yes
+      isShipsAllowed:b=no
+      isHelicoptersAllowed:b=no
+      isHumansAllowed:b=yes
+    }
+    customRules{
+      customBots{
+        allowedHumans{
+          human{
+            name:t="m4a1"
+            weight:r=1
+            country:t="usa"
+          }
+          human{
+            name:t="m16a4"
+            weight:r=1
+            country:t="usa"
+          }
+          human{
+            name:t="sig_xm5"
+            weight:r=1
+            country:t="usa"
+          }
+          human{
+            name:t="ak_12"
+            weight:r=1
+            country:t="ussr"
+          }
+          human{
+            name:t="ak_74m"
+            weight:r=1
+            country:t="ussr"
+          }
+          human{
+            name:t="ak_15"
+            weight:r=1
+            country:t="ussr"
+          }
+        }
+      }
+    }
+    editSlotbar{
+      keepOwnUnits:b=no
+      country_usa{
+        m4a1{
+          crewSkillsPercent:i=100
+          crewSpecialization:i=2
+          allWeapons:b=yes
+          allModifications:b=yes
+        }
+      }
+      country_ussr{
+        ak_12{
+          crewSkillsPercent:i=100
+          crewSpecialization:i=2
+          allWeapons:b=yes
+          allModifications:b=yes
+        }
+      }
+    }
+  }
+}
+
+imports{}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  init{
+    is_enabled:b=yes
+    comments:t=""
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+    events{
+      initMission{}
+    }
+    conditions{}
+    actions{
+      missionMarkAsRespawnPoint{
+        loc_name:t="Infantry Spawn | Team A"
+        radius:r=-1
+        target:t="t1_spawns"
+        team:t="A"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+        isIndividual:b=yes
+        shouldSpawnAwayFromOtherPlayers:b=yes
+        tags{
+          human:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="Infantry Spawn | Team B"
+        radius:r=-1
+        target:t="t2_spawns"
+        team:t="B"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+        isIndividual:b=yes
+        shouldSpawnAwayFromOtherPlayers:b=yes
+        tags{
+          human:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="Tank Spawn | Team A"
+        radius:r=-1
+        target:t="t1_tank_spawn_group"
+        team:t="A"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+        tags{
+          tank:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="Tank Spawn | Team B"
+        radius:r=-1
+        target:t="t2_tank_spawn_group"
+        team:t="B"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsCaptureZone{
+        army:i=0
+        name_for_respawn_base:t=""
+        timeMultiplier:r=1.5
+        disableZone:b=no
+        target:t="dom_capture_area_01"
+        canCaptureOnGround:b=yes
+        playAirfieldSound:b=no
+        canCaptureInAir:b=no
+        canCaptureByGM:b=yes
+        useHUDMarkers:b=yes
+        zoneDefenders{
+        }
+        capture_tags{
+          tank:b=yes
+          human:b=yes
+        }
+      }
+
+      missionMarkAsCaptureZone{
+        army:i=0
+        name_for_respawn_base:t=""
+        timeMultiplier:r=1.5
+        disableZone:b=no
+        target:t="dom_capture_area_02"
+        canCaptureOnGround:b=yes
+        playAirfieldSound:b=no
+        canCaptureInAir:b=no
+        canCaptureByGM:b=yes
+        useHUDMarkers:b=yes
+        zoneDefenders{
+        }
+        capture_tags{
+          tank:b=yes
+          human:b=yes
+        }
+      }
+
+      missionMarkAsCaptureZone{
+        army:i=0
+        name_for_respawn_base:t=""
+        timeMultiplier:r=1.5
+        disableZone:b=no
+        target:t="dom_capture_area_03"
+        canCaptureOnGround:b=yes
+        playAirfieldSound:b=no
+        canCaptureInAir:b=no
+        canCaptureByGM:b=yes
+        useHUDMarkers:b=yes
+        zoneDefenders{
+        }
+        capture_tags{
+          tank:b=yes
+          human:b=yes
+        }
+      }
+
+      missionBattleArea{
+        air:b=no
+        ground:b=yes
+        mapArea:b=yes
+        airMapArea:b=no
+        killArea:b=no
+        detectionArea:b=no
+        killOutOfBattleArea:b=no
+        area:t="battle_area"
+        team:t="Both"
+      }
+    }
+    else_actions{}
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+}
+
+variables{}
+dialogs{}
+airfields{}
+effects{}
+
+units{
+  area_squad{
+    name:t="t1_spawns"
+    tm:m=[1,0,0; 0,1,0; 0,0,1; 29.6809,184.84,1029.57]
+    props{
+      squad_members:t="t1_human_spawn_01"
+    }
+  }
+  area_squad{
+    name:t="t2_spawns"
+    tm:m=[1,0,0; 0,1,0; 0,0,1; 1343.87,169.65,110.798]
+    props{
+      squad_members:t="t2_human_spawn_01"
+    }
+  }
+  area_squad{
+    name:t="t1_tank_spawn_group"
+    tm:m=[1,0,0; 0,1,0; 0,0,1; -98.3,174.6,777.9]
+    props{
+      squad_members:t="t1_tankspawn_01"
+      squad_members:t="t1_tankspawn_02"
+      squad_members:t="t1_tankspawn_03"
+      squad_members:t="t1_tankspawn_04"
+    }
+  }
+  area_squad{
+    name:t="t2_tank_spawn_group"
+    tm:m=[1,0,0; 0,1,0; 0,0,1; 950.55,216.05,-172.1]
+    props{
+      squad_members:t="t2_tankspawn_01"
+      squad_members:t="t2_tankspawn_02"
+      squad_members:t="t2_tankspawn_03"
+      squad_members:t="t2_tankspawn_04"
+    }
+  }
+}
+
+areas{
+  t1_human_spawn_01{
+    type:t="Box"
+    tm:m=[10,0,0; 0,4,0; 0,0,10; 29.6809,184.84,1029.57]
+    objLayer:i=0
+    props{
+    }
+  }
+  t2_human_spawn_01{
+    type:t="Box"
+    tm:m=[10,0,0; 0,4,0; 0,0,10; 1343.87,169.65,110.798]
+    objLayer:i=0
+    props{
+    }
+  }
+  t1_tankspawn_01{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; -90.3,174.6,777.9]
+    objLayer:i=0
+    props{
+    }
+  }
+  t1_tankspawn_02{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; -106.3,174.6,777.9]
+    objLayer:i=0
+    props{
+    }
+  }
+  t1_tankspawn_03{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; -98.3,174.6,785.9]
+    objLayer:i=0
+    props{
+    }
+  }
+  t1_tankspawn_04{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; -98.3,174.6,769.9]
+    objLayer:i=0
+    props{
+    }
+  }
+  t2_tankspawn_01{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; 958.55,216.05,-172.1]
+    objLayer:i=0
+    props{
+    }
+  }
+  t2_tankspawn_02{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; 942.55,216.05,-172.1]
+    objLayer:i=0
+    props{
+    }
+  }
+  t2_tankspawn_03{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; 950.55,216.05,-164.1]
+    objLayer:i=0
+    props{
+    }
+  }
+  t2_tankspawn_04{
+    type:t="Sphere"
+    tm:m=[8,0,0; 0,10,0; 0,0,8; 950.55,216.05,-180.1]
+    objLayer:i=0
+    props{
+    }
+  }
+  dom_capture_area_01{
+    type:t="Cylinder"
+    tm:m=[48.0,0,0; 0,30.56,0; 0,0,48.0; 275.6,148.8,17.45]
+    objLayer:i=0
+    props{
+    }
+  }
+  dom_capture_area_02{
+    type:t="Cylinder"
+    tm:m=[48.0,0,0; 0,50.0,0; 0,0,48.0; 631.8,126.7,511.3]
+    objLayer:i=0
+    props{
+    }
+  }
+  dom_capture_area_03{
+    type:t="Cylinder"
+    tm:m=[48.0,0,0; 0,50.0,0; 0,0,48.0; 900.29,136.506,971.91]
+    objLayer:i=0
+    props{
+    }
+  }
+  battle_area{
+    type:t="Box"
+    tm:m=[-1600,0,0; 0,644,0; 0,0,-1600; 622.728,180.31,391.495]
+    objLayer:i=0
+    props{
+    }
+  }
+}
+objLayers{
+  layer{
+    enabled:b=yes
+  }
+}
